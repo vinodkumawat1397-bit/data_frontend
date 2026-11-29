@@ -8,6 +8,13 @@
   # Set VITE_API_BASE_URL in Netlify dashboard → Site Settings → Environment Variables
   # Example: VITE_API_BASE_URL = https://scipulse-backend.onrender.com/api
 
+# Proxy /api/* to Render backend (works even if VITE_API_BASE_URL is not set)
+[[redirects]]
+  from   = "/api/*"
+  to     = "https://data-backend-1-kvj9.onrender.com/api/:splat"
+  status = 200
+  force  = true
+
 # SPA redirect — sends all routes to index.html so React Router works
 [[redirects]]
   from   = "/*"
