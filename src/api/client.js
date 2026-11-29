@@ -3,11 +3,20 @@ import axios from 'axios';
 const SESSION_KEY = 'scipulse_session_id';
 
 /**
- * In development: Vite proxies /api → http://127.0.0.1:8000  (see vite.config.js)
- * In production (Netlify): VITE_API_BASE_URL must be set to your Render backend URL
- *   e.g. https://scipulse-backend.onrender.com/api
+ * In development: Vite proxies /api → http://127.0.0.1:8000 (see vite.config.js)
+ *   or uses VITE_API_BASE_URL from .env.local.
+ * In production (Netlify): VITE_API_BASE_URL can be set to your Render backend URL
+ *   (with or without trailing /api), or omitted to use Netlify's /api/* proxy in netlify.toml.
  */
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
+function resolveApiBaseUrl() {
+  const raw = (import.meta.env.VITE_API_BASE_URL || '/api').trim().replace(/\/+$/, '');
+  if (raw === '/api' || raw.endsWith('/api')) {
+    return raw;
+  }
+  return `${raw}/api`;
+}
+
+const BASE_URL = resolveApiBaseUrl();
 
 export function getSessionId() {
   let sid = localStorage.getItem(SESSION_KEY);
